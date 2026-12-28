@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Akuntansi Travel Umrah</title><style>
+:root{--bg:#FAFAF6;--p:#EFF4EC;--s:#DCE9DC;--t:#242824;--g:#315447;--r:#A94444}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.7 system-ui,sans-serif}
+header,section,footer{padding:32px max(20px,calc(50% - 390px))}header{background:var(--s)}
+h1,h2{font-family:Georgia,serif;color:var(--g);line-height:1.25}h1{font-size:2.3rem;margin:.2em 0}
+nav{position:sticky;top:0;background:var(--g);padding:10px 16px;display:flex;gap:16px;overflow-x:auto;white-space:nowrap}nav a{color:#fff}
+section:nth-of-type(even){background:var(--p)}
+.d{border-left:4px solid var(--g);background:var(--s);padding:10px 16px}
+label{display:block;margin:10px 0 2px;font-size:14px}input,select{width:100%;padding:10px;font:inherit;border:1px solid var(--g);border-radius:4px}
+.out{margin-top:16px;overflow-x:auto}table{width:100%;border-collapse:collapse;margin:8px 0}td,th{padding:6px;border-bottom:1px solid #9ab;text-align:right}td:first-child,th:first-child{text-align:left}
+b.n{color:var(--r)}code{word-break:break-word}
+button{font:inherit;padding:8px 14px;border:1px solid var(--g);border-radius:4px;background:#fff;color:var(--g);cursor:pointer}[hidden]{display:none!important}fieldset{border:0;padding:0;margin:14px 0}</style><link rel="stylesheet" href="style.css"></head><body data-page="practice" data-cta="Kembali ke Home →" data-href="index.html">
+<header><h1>Belajar Akuntansi di Travel Umrah dan Haji</h1><p>Ikuti satu agen travel fiktif, PT Safar Contoh, dari menjual tiket sampai mencocokkan rekening bank. Ubah angkanya, hasilnya langsung ikut berubah. Semua data di sini contoh, bukan data perusahaan mana pun.</p></header>
+<nav></nav><main></main>
+<footer>Materi belajar pribadi. Aturan pajak dapat berubah, cek peraturan terbaru sebelum dipakai untuk pekerjaan.</footer>
+<script>
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const jurnal=rows=>{let d=0,k=0,x='<table><tr><th>Akun</th><th>Debit</th><th>Kredit</th></tr>';for(const[a,D,K]of rows){d+=D;k+=K;x+=`<tr><td>${K?'&emsp;':''}${a}</td><td>${D?rp(D):''}</td><td>${K?rp(K):''}</td></tr>`}return x+`<tr><th>Total</th><th>${rp(d)}</th><th>${rp(k)}</th></tr></table>`};
+const M=[
+{id:'jual',nav:'Penjualan',h:'Penjualan kredit dengan DP',
+s:'Sebuah agen mitra memesan 100 pack tiket. Mereka membayar DP, lalu sisanya dicicil. Di soal tes dasar, penjualan langsung diakui: uang yang masuk menjadi Kas, sisanya menjadi Piutang.',
+d:'Piutang adalah uang yang sudah jadi hak kita tetapi belum diterima.',
+note:'Di praktik travel, hati-hati. Kalau tiket atau layanan belum diberikan, DP adalah <b>uang muka pelanggan</b> (utang jasa), belum pendapatan. Kalau perusahaan hanya perantara, pendapatannya bisa sebatas komisi. Acuannya PSAK 115. Tanyakan kebijakan kantor.',
+f:[['q','Jumlah pack',100],['p','Harga per pack',1000000],['dp','DP',10000000],['n','Cicilan setelah DP (kali)',3]],
+c:v=>{const t=v.q*v.p,s=t-v.dp,n=Math.floor(v.n);if(s<0||n<1)return 'DP tidak boleh melebihi total dan cicilan minimal 1.';const c=Math.floor(s/n);let x='<h3>Jurnal versi soal tes</h3>'+jurnal([['Kas',v.dp,0],['Piutang usaha',s,0],['Penjualan',0,t]])+'<h3>Jika layanan belum diberikan</h3>'+jurnal([['Kas',v.dp,0],['Uang muka pelanggan',0,v.dp]])+'<h3>Jadwal cicilan</h3><table>';for(let i=1;i<=n;i++){const a=i==n?s-c*(n-1):c;x+=`<tr><td>Cicilan ${i}</td><td>${rp(a)}</td><td>sisa ${rp(i==n?0:s-c*i)}</td></tr>`}return x+'</table><p>Setiap cicilan diterima: debit Kas, kredit Piutang usaha.</p>'}},
+{id:'beli',nav:'Pembelian',h:'Pembelian kredit dengan uang muka',
+s:'Untuk memenuhi pesanan, kantor memesan kamar hotel dari vendor. Sebagian dibayar sekarang, sisanya menyusul.',
+d:'Utang usaha adalah tagihan vendor yang belum kita bayar.',
+note:'Akun "Pembelian" dipakai pada metode periodik barang dagang, cocok untuk soal tes. Di perusahaan jasa, pembayaran sebelum jamaah menginap biasanya dicatat sebagai uang muka vendor, lalu menjadi beban pokok saat layanan dipakai.',
+f:[['t','Nilai tagihan',60000000],['b','Dibayar tunai',20000000]],
+c:v=>v.b>v.t?'Pembayaran melebihi tagihan.':jurnal([['Pembelian',v.t,0],['Utang usaha',0,v.t-v.b],['Kas',0,v.b]])},
+{id:'susut',nav:'Penyusutan',h:'Penyusutan aset tetap',
+s:'Mobil kantor dipakai bertahun-tahun, jadi biayanya dibagi ke tahun-tahun pemakaian. Ini metode garis lurus.',
+d:'Penyusutan adalah mencicil pencatatan biaya aset, bukan mencicil pembayarannya.',
+note:'Masa manfaat <b>fiskal</b> (UU PPh dan PMK 72/2023): kelompok 1 = 4 tahun (motor, komputer, mebel kayu), kelompok 2 = 8 tahun (mobil, bus, AC, mebel logam), kelompok 3 = 16, kelompok 4 = 20, bangunan permanen 20, tidak permanen 10. Akuntansi komersial memakai estimasi manajemen, jadi bisa berbeda.',
+f:[['h','Harga perolehan',320000000],['r','Nilai residu (fiskal: 0)',0],['u','Masa manfaat (tahun)',8],['m','Bulan dipakai tahun ini',12]],
+c:v=>{if(v.u<=0||v.r>v.h||v.m>12)return 'Cek masa manfaat, residu, dan bulan (maksimal 12).';const y=(v.h-v.r)/v.u,a=y*v.m/12;return `<p>Per tahun <b class=n>${rp(y)}</b>, per bulan <b class=n>${rp(y/12)}</b>.</p>`+jurnal([['Beban penyusutan kendaraan',a,0],['Akumulasi penyusutan kendaraan',0,a]])}},
+{id:'bank',nav:'Rekonsiliasi',h:'Rekonsiliasi bank',
+s:'Akhir bulan, saldo di buku dan di rekening koran sering berbeda. Tugasmu mencari penyebabnya sampai keduanya bertemu.',
+d:'Deposit in transit: sudah dicatat kantor, belum masuk bank. Outstanding: sudah dikeluarkan kantor, belum dicairkan.',
+f:[['b','Saldo rekening koran',150000000],['dit','Deposit in transit',10000000],['os','Cek/transfer outstanding',5000000],['k','Saldo buku',153100000],['j','Jasa giro (bersih)',2000000],['a','Biaya admin',100000]],
+c:v=>{const x=v.b+v.dit-v.os,y=v.k+v.j-v.a;return `<p>Saldo bank disesuaikan: <b class=n>${rp(x)}</b><br>Saldo buku disesuaikan: <b class=n>${rp(y)}</b><br>${Math.round(x-y)==0?'Sudah cocok.':'Masih selisih '+rp(x-y)+'. Telusuri mutasi satu per satu.'}</p>`+jurnal([['Kas di bank',v.j,0],['Pendapatan jasa giro',0,v.j],['Beban administrasi bank',v.a,0],['Kas di bank',0,v.a]])}},
+{id:'kurs',nav:'Kurs SAR',h:'Vendor Saudi dan selisih kurs',
+s:'Hotel menagih dalam riyal. Saat dicatat kursnya sekian, saat dibayar sudah berubah. Bedanya menjadi laba atau rugi kurs.',
+d:'Jumlah riyalnya tetap, rupiah yang harus kita keluarkan yang berubah.',
+f:[['s','Tagihan (SAR)',10000],['a','Kurs saat dicatat (contoh)',4300],['b','Kurs saat dibayar (contoh)',4400]],
+c:v=>{const u=v.s*v.a,k=v.s*v.b,d=k-u;const r=[['Utang usaha',u,0]];if(d>0)r.push(['Rugi selisih kurs',d,0]);r.push(['Kas',0,k]);if(d<0)r.push(['Laba selisih kurs',0,-d]);return jurnal(r)}},
+{id:'pajak',nav:'Pajak',h:'Hitung pajak dasar',
+s:'Jenis transaksinya menentukan tarif. Untuk travel, jangan otomatis memakai 11%.',
+d:'DPP adalah nilai yang dikalikan tarif pajak.',
+note:'Menurut PMK 11/2025: paket wisata, tiket, dan akomodasi oleh biro perjalanan (bukan berbasis komisi) efektif 1,1%. Ibadah umrah ke Makkah dan Madinah tidak kena PPN. Perjalanan ke tempat lain dalam paket ibadah 1,1% jika dirinci, 0,55% dari seluruh paket jika tidak. PMK 11/2025 sudah diubah PMK 53/2025, jadi verifikasi versi terbaru. PPh 23 jasa 2% (tanpa NPWP 4%), PPh Final UMKM 0,5% hanya untuk subjek yang memenuhi syarat. Sejak PP 20/2026, PT biasa dan CV yang baru terdaftar tidak bisa memakainya.',
+f:[['x','DPP atau nilai transaksi',50000000],['t','Jenis',[[1.1,'PPN biro perjalanan 1,1%'],[0.55,'PPN paket ibadah tidak dirinci 0,55%'],[11,'PPN umum non mewah, efektif 11%'],[2,'PPh 23 jasa 2%'],[0.5,'PPh Final UMKM 0,5%']]]],
+c:v=>`<p>Pajak: <b class=n>${rp(v.x*v.t/100)}</b></p>`}
+];
+M.push(
+{id:'lapkeu',nav:'Siklus & Laporan',h:'Siklus akuntansi, kertas kerja, dan 4 laporan',
+s:'Ceritanya berurutan: bukti transaksi, jurnal, buku besar, neraca saldo, jurnal penyesuaian, kertas kerja, laporan keuangan, jurnal penutup, lalu neraca saldo setelah penutupan. Akun dikelompokkan menjadi lima: 1 Aset, 2 Liabilitas, 3 Ekuitas, 4 Pendapatan, 5 Beban. Ini periode pertama usaha, jadi semua saldo awal nol. Ubah angkanya.',
+d:'Kertas kerja adalah meja kerja untuk menyusun angka sebelum menjadi laporan resmi.',
+note:'Laporan lengkap menurut PSAK 201 juga mencakup Catatan atas Laporan Keuangan, di luar empat ini.',
+f:[['kas','Kas',100000000],['piu','Piutang usaha',90000000],['per','Perlengkapan',10000000],['ken','Kendaraan',320000000],['utg','Utang usaha',40000000],['mod','Modal disetor',430000000],['pri','Prive',5000000],['pen','Pendapatan jasa',200000000],['bp','Beban pokok jasa',120000000],['gj','Beban gaji dibayar',25000000],['sus','Penyesuaian: penyusutan',40000000],['pk','Penyesuaian: perlengkapan terpakai',4000000],['gu','Penyesuaian: gaji terutang',3000000]],
+c:v=>{const selisih=v.kas+v.piu+v.per+v.ken+v.pri+v.bp+v.gj-v.utg-v.mod-v.pen;if(Math.round(selisih))return 'Neraca saldo belum seimbang. Selisih debit dikurangi kredit: '+rp(selisih);
+const A=[['1 Kas',v.kas,0,0,0],['1 Piutang usaha',v.piu,0,0,0],['1 Perlengkapan',v.per,0,0,v.pk],['1 Kendaraan',v.ken,0,0,0],['1 Akum. penyusutan',0,0,0,v.sus],['2 Utang usaha',0,v.utg,0,0],['2 Utang gaji',0,0,0,v.gu],['3 Modal',0,v.mod,0,0],['3 Prive',v.pri,0,0,0],['4 Pendapatan jasa',0,v.pen,0,0],['5 Beban pokok',v.bp,0,0,0],['5 Beban gaji',v.gj,0,v.gu,0],['5 Beban perlengkapan',0,0,v.pk,0],['5 Beban penyusutan',0,0,v.sus,0]];
+const T=Array(10).fill(0),n=x=>x?Math.round(x).toLocaleString('id-ID'):'';let w='<h3>Kertas kerja 10 kolom</h3><div style="overflow-x:auto"><table style="font-size:12px;white-space:nowrap"><tr><th>Akun</th>'+['NS','AJP','NSSD','L/R','Neraca'].map(x=>`<th>${x} D</th><th>${x} K</th>`).join('')+'</tr>';
+for(const[a,d,k,ad,ak]of A){const b=d-k+ad-ak,sd=Math.max(b,0),sk=Math.max(-b,0),lr=a[0]>'3';const r=[d,k,ad,ak,sd,sk,lr?sd:0,lr?sk:0,lr?0:sd,lr?0:sk];r.forEach((x,i)=>T[i]+=x);w+=`<tr><td>${a}</td>${r.map(x=>`<td>${n(x)}</td>`).join('')}</tr>`}
+const laba=v.pen-v.bp-v.gj-v.gu-v.pk-v.sus,L=Math.max(laba,0),R=Math.max(-laba,0);w+=`<tr><th>Jumlah</th>${T.map(x=>`<th>${n(x)}</th>`).join('')}</tr><tr><td>Laba (rugi)</td>${'<td></td>'.repeat(6)}<td>${n(L)}</td><td>${n(R)}</td><td>${n(R)}</td><td>${n(L)}</td></tr></table></div>`;
+const tab=(j,rows)=>`<h3>${j}</h3><table>${rows.map(([a,x])=>`<tr><td>${a}</td><td>${x===''?'':rp(x)}</td></tr>`).join('')}</table>`;
+const eq=v.mod+laba-v.pri,aset=v.kas+v.piu+v.per-v.pk+v.ken-v.sus,ter=v.pen-v.piu,ven=v.bp-v.utg,op=ter-ven-v.gj-v.per;
+return w+tab('1. Laporan laba rugi',[['Pendapatan jasa',v.pen],['Beban pokok jasa',-v.bp],['Laba kotor',v.pen-v.bp],['Beban gaji',-v.gj-v.gu],['Beban perlengkapan',-v.pk],['Beban penyusutan',-v.sus],['Laba (rugi) bersih',laba]])+tab('2. Laporan perubahan ekuitas',[['Modal awal',0],['Setoran modal',v.mod],['Laba (rugi) bersih',laba],['Prive',-v.pri],['Ekuitas akhir',eq]])+tab('3. Laporan posisi keuangan',[['Aset lancar',''],['Kas',v.kas],['Piutang usaha',v.piu],['Perlengkapan',v.per-v.pk],['Aset tetap',''],['Kendaraan',v.ken],['Akumulasi penyusutan',-v.sus],['Total aset',aset],['Utang usaha',v.utg],['Utang gaji',v.gu],['Ekuitas akhir',eq],['Total liabilitas dan ekuitas',v.utg+v.gu+eq]])+tab('4. Laporan arus kas (metode langsung)',[['Diterima dari pelanggan',ter],['Dibayar ke vendor',-ven],['Dibayar gaji',-v.gj],['Dibayar perlengkapan',-v.per],['Arus kas operasi',op],['Investasi: beli kendaraan',-v.ken],['Pendanaan: setoran modal',v.mod],['Pendanaan: prive',-v.pri],['Kas akhir',op-v.ken+v.mod-v.pri]])+'<h3>Jurnal penutup</h3>'+jurnal([['Pendapatan jasa',v.pen,0],['Ikhtisar laba rugi',0,v.pen],['Ikhtisar laba rugi',v.pen-laba,0],['Semua akun beban',0,v.pen-laba],...(laba>=0?[['Ikhtisar laba rugi',laba,0],['Modal',0,laba]]:[['Modal',-laba,0],['Ikhtisar laba rugi',0,-laba]]),['Modal',v.pri,0],['Prive',0,v.pri]])}},
+{id:'pph21',nav:'PPh 21',h:'PPh 21 pegawai tetap (setahun)',
+s:'Gaji setahun dikurangi biaya jabatan dan PTKP, sisanya dikenai tarif berlapis. Untuk potongan Januari sampai November, praktiknya memakai tarif efektif rata-rata (TER, PP 58/2023). Hitungan setahun ini dipakai pada masa pajak terakhir.',
+d:'PTKP adalah bagian penghasilan yang bebas pajak.',
+note:'Contoh disederhanakan: 12 bulan penuh, tanpa bonus, iuran pensiun, atau zakat.',
+f:[['g','Gaji bruto per bulan',8000000],['ptkp','Status',[[54000000,'TK/0'],[58500000,'TK/1 atau K/0'],[63000000,'TK/2 atau K/1'],[67500000,'TK/3 atau K/2'],[72000000,'K/3']]]],
+c:v=>{const b=v.g*12,j=Math.min(b*.05,6000000),pkp=Math.floor(Math.max(b-j-v.ptkp,0)/1000)*1000;let t=0,l=0;for(const[u,r]of[[6e7,.05],[25e7,.15],[5e8,.25],[5e9,.3],[Infinity,.35]]){t+=Math.max(Math.min(pkp,u)-l,0)*r;l=u}return `<p>Biaya jabatan ${rp(j)}<br>PKP ${rp(pkp)}<br>PPh 21 setahun <b class=n>${rp(t)}</b></p>`}},
+{id:'biaya',nav:'Biaya paket',h:'Cost accounting: harga satu paket',
+s:'Sebelum menawarkan paket, hitung biaya per jamaah, biaya tetap satu keberangkatan, dan berapa orang agar tidak rugi.',
+d:'Titik impas adalah jumlah peserta saat pendapatan sama dengan biaya.',
+f:[['jml','Jumlah jamaah',45],['var','Biaya variabel per jamaah',25000000],['tet','Biaya tetap per keberangkatan',90000000],['hj','Harga jual per jamaah',29000000]],
+c:v=>{if(v.jml<1)return 'Jumlah jamaah minimal 1.';const m=v.hj-v.var;return `<p>Biaya per jamaah ${rp(v.var+v.tet/v.jml)}<br>Laba keberangkatan <b class=n>${rp(m*v.jml-v.tet)}</b><br>${m>0?'Titik impas '+Math.ceil(v.tet/m)+' jamaah.':'Harga jual belum menutup biaya variabel.'}</p>`}}
+);
+M.push(...[
+['dasar','Dasar akuntansi dan COA','Semua transaksi menjaga satu persamaan: Aset = Liabilitas + Ekuitas. Aset dan beban bertambah di debit. Liabilitas, ekuitas, dan pendapatan bertambah di kredit. Daftar akun (COA) memberi nomor tiap akun: 1 aset sampai 5 beban. Transaksi rutin masuk jurnal khusus (penjualan, pembelian, penerimaan kas, pengeluaran kas), sisanya jurnal umum.','Debit artinya sisi kiri dan kredit sisi kanan, bukan berarti tambah atau kurang.'],
+['aging','Aging piutang dan rekonsiliasi agen','Piutang dikelompokkan menurut lama tunggakan supaya penagihan terarah. Cocokkan juga buku pembantu dengan konfirmasi agen. Selisih biasanya berasal dari pembayaran belum dicatat, invoice ganda, atau pembatalan.','Makin tua tagihan, makin besar risikonya tidak tertagih.',[['a','Belum jatuh tempo',50000000],['b','Lewat 1 sampai 30 hari',20000000],['c','Lewat di atas 30 hari',10000000]],v=>{const t=v.a+v.b+v.c;return t?`<p>Total piutang ${rp(t)}. Sudah jatuh tempo <b class=n>${((v.b+v.c)/t*100).toFixed(1)}%</b></p>`:'Belum ada piutang.'}],
+['ap','Utang vendor dan bukti pembayaran','Sebelum membayar, cocokkan tiga hal: pesanan yang disetujui, bukti layanan diterima (voucher hotel atau manifest), dan invoice. Lalu cocokkan rekening vendor dengan buku pembantu utang.','Jangan bayar hanya karena ada tagihan.',[['v','Saldo menurut vendor',75000000],['k','Saldo menurut buku kita',70000000]],v=>`<p>Selisih <b class=n>${rp(v.v-v.k)}</b>. ${v.v==v.k?'Cocok.':'Telusuri invoice dan pembayaran satu per satu.'}</p>`],
+['ajp','Penyesuaian, penutup, dan pembalik','Di akhir periode, catat yang sudah terjadi tetapi belum dibukukan: beban terutang, pendapatan yang sudah diberikan, pemakaian perlengkapan, amortisasi sewa, penyusutan, dan selisih kurs saldo valuta asing. Jurnal penutup menolkan pendapatan, beban, dan prive. Jurnal pembalik bersifat opsional, dibuat di awal periode berikutnya untuk akrual, misalnya debit Utang gaji dan kredit Beban gaji.','Penyesuaian membuat angka jatuh di bulan yang benar.'],
+['fiskal','Rekonsiliasi fiskal dan Brevet A','Laba akuntansi tidak sama dengan laba kena pajak. Koreksi positif menambah laba, misalnya sanksi pajak atau biaya pribadi. Koreksi negatif mengurangi, misalnya penghasilan yang sudah kena PPh final. Brevet A adalah pelatihan pajak orang pribadi, bukan sertifikat yang bisa digantikan halaman ini.','Kita menerjemahkan laba versi akuntansi ke versi pajak.',[['l','Laba akuntansi',500000000],['p','Koreksi positif',30000000],['n','Koreksi negatif',10000000]],v=>{const f=v.l+v.p-v.n;return `<p>Laba fiskal ${rp(f)}<br>Ilustrasi PPh badan 22% tanpa fasilitas: <b class=n>${rp(Math.max(f,0)*.22)}</b></p>`}],
+['anggaran','Budget vs actual dan harga vendor','Bandingkan rencana dengan realisasi per jenis biaya: hotel, tiket, visa, transportasi, katering. Saat memilih vendor, bandingkan harga bersama syarat pembayaran dan pembatalan.','Selisih positif pada biaya berarti lebih boros.',[['b','Anggaran',100000000],['a','Realisasi',112000000]],v=>v.b?`<p>Selisih <b class=n>${rp(v.a-v.b)}</b> (${((v.a-v.b)/v.b*100).toFixed(1)}%)</p>`:'Isi anggaran.'],
+['tutup','Tutup buku bulanan dan pengendalian internal','Urutannya: kumpulkan dokumen, pastikan semua tercatat, rekonsiliasi bank, piutang, utang, dan pajak, buat penyesuaian, cek neraca saldo, susun laporan, minta review, lalu kunci periode. Pisahkan orang yang menyetujui, membayar, dan mencatat. Beri nomor dokumen agar tidak tercatat ganda.','Pengendalian internal adalah pagar agar salah dan curang cepat ketahuan.']
+].map(([id,h,t,d,f=[],c=()=>''])=>({id,nav:h,h,s:t,d,f,c})));
+const main=document.querySelector('main');
+M.forEach(m=>{document.querySelector('nav').innerHTML+=`<a href="#${m.id}">${m.nav}</a>`;const s=document.createElement('section');s.id=m.id;
+s.innerHTML=`<h2>${m.h}</h2><p>${m.s}</p><p class=d><strong>Dalam bahasa sederhana:</strong> ${m.d}</p>${m.note?`<p>${m.note}</p>`:''}<form>${m.f.map(([k,l,v])=>`<label>${l}${Array.isArray(v)?`<select name=${k}>${v.map(o=>`<option value=${o[0]}>${o[1]}</option>`).join('')}</select>`:`<input name=${k} type=number min=0 step=any value=${v}>`}</label>`).join('')}</form><div class=out aria-live=polite></div>`;
+main.append(s);const f=s.querySelector('form'),o=s.querySelector('.out'),run=()=>{const v={};for(const e of f.elements)v[e.name]=Number(e.value);o.innerHTML=Object.values(v).some(n=>n<0)?'Angka tidak boleh negatif.':m.c(v)};f.oninput=run;f.onsubmit=e=>e.preventDefault();run()});
+main.insertAdjacentHTML('beforeend',`<section id=sistem><h2>Accurate dan Coretax</h2><p>Di Accurate, alurnya dimulai dari data dasar: daftar akun, pelanggan, pemasok, dan saldo awal. Setelah itu faktur penjualan, penerimaan, faktur pembelian, dan pembayaran dimasukkan lewat menunya masing-masing, jurnalnya terbentuk otomatis. Jurnal umum dipakai untuk penyesuaian. Tutup bulan dengan rekonsiliasi bank, lalu cek neraca saldo.</p><p>Coretax adalah sistem DJP untuk faktur pajak, bukti potong, pembayaran, dan pelaporan SPT. Kebiasaan yang aman: cocokkan NPWP lawan transaksi, rekap faktur dan bukti potong dengan buku besar, baru lapor. Patokan umum: PPh masa disetor paling lambat tanggal 15 dan dilaporkan tanggal 20 bulan berikutnya, PPN disetor dan dilaporkan paling lambat akhir bulan berikutnya.</p><p class=d><strong>Dalam bahasa sederhana:</strong> Accurate untuk mencatat pembukuan, Coretax untuk urusan dengan kantor pajak.</p></section><section id=excel><h2>Rumus Excel yang sering dipakai</h2><p>Cari nama pelanggan dari kode: <code>=VLOOKUP(A2;Pelanggan!A:B;2;FALSE)</code></p><p>Total piutang satu pelanggan: <code>=SUMIF(B:B;"Agen A";D:D)</code></p><p>Untuk ringkasan per vendor atau per bulan, blok datanya lalu pilih Insert, PivotTable. Pemisah rumus bisa koma atau titik koma, tergantung pengaturan komputer.</p></section>`);
+document.querySelector('nav').innerHTML+='<a href="#sistem">Accurate & Coretax</a><a href="#excel">Excel</a>';
+</script><script>
+(()=>{
+const $=q=>document.querySelector(q),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let tx=load('tx',[]),done=load('done',{}),best=load('best',null);
+const AK={Kas:1,'Piutang usaha':1,Perlengkapan:1,'Sewa dibayar di muka':1,Kendaraan:1,'Akumulasi penyusutan':1,'Utang usaha':2,'Uang muka pelanggan':2,'Utang gaji':2,'Utang PPN':2,'Utang PPh':2,Modal:3,Prive:3,'Pendapatan jasa':4,'Beban pokok jasa':5,'Beban jasa vendor':5,'Beban gaji':5,'Beban perlengkapan':5,'Beban sewa':5,'Beban penyusutan':5};
+const two=(d,k)=>t=>[[d,t.n,0],[k,0,t.n]],O='Operasi';
+const J={modal:['Setoran modal','Pendanaan',two('Kas','Modal')],
+um:['Terima uang muka pelanggan',O,two('Kas','Uang muka pelanggan')],
+akui:['Layanan diberikan: uang muka jadi pendapatan',0,two('Uang muka pelanggan','Pendapatan jasa')],
+jual:['Penjualan jasa dengan DP',O,t=>[['Kas',t.dp,0],['Piutang usaha',t.n-t.dp,0],['Pendapatan jasa',0,t.n]]],
+terima:['Terima cicilan',O,two('Kas','Piutang usaha')],
+ppn:['Tagih PPN 1,1% (nilai transaksi = DPP)',0,t=>[['Piutang usaha',t.n*.011,0],['Utang PPN',0,t.n*.011]]],
+setorppn:['Setor PPN',O,two('Utang PPN','Kas')],
+beli:['Tagihan vendor (kredit)',0,two('Beban pokok jasa','Utang usaha')],
+bayar:['Bayar vendor',O,two('Utang usaha','Kas')],
+jasa:['Bayar jasa, potong PPh 23 2%',O,t=>[['Beban jasa vendor',t.n,0],['Kas',0,t.n*.98],['Utang PPh',0,t.n*.02]]],
+sewa:['Bayar sewa ruko di muka, potong PPh final 10%',O,t=>[['Sewa dibayar di muka',t.n,0],['Kas',0,t.n*.9],['Utang PPh',0,t.n*.1]]],
+amor:['Sewa terpakai',0,two('Beban sewa','Sewa dibayar di muka')],
+setorpph:['Setor PPh potongan',O,two('Utang PPh','Kas')],
+gaji:['Bayar gaji',O,two('Beban gaji','Kas')],
+akru:['Gaji terutang',0,two('Beban gaji','Utang gaji')],
+lunas:['Bayar gaji terutang',O,two('Utang gaji','Kas')],
+atk:['Beli perlengkapan tunai',O,two('Perlengkapan','Kas')],
+pakai:['Perlengkapan terpakai',0,two('Beban perlengkapan','Perlengkapan')],
+aset:['Beli kendaraan tunai','Investasi',two('Kendaraan','Kas')],
+susut:['Penyusutan',0,two('Beban penyusutan','Akumulasi penyusutan')],
+prive:['Prive','Pendanaan',two('Prive','Kas')]};
+const lines=t=>J[t.j][2](t);
+const bal=()=>{const b={};for(const a in AK)b[a]=0;tx.forEach(t=>lines(t).forEach(([a,d,k])=>b[a]+=d-k));return b};
+const table=(head,rows)=>`<div style="overflow-x:auto"><table>${head?'<tr>'+head.map(x=>`<th>${x}</th>`).join('')+'</tr>':''}${rows.map(r=>`<tr>${r.map(x=>`<td>${typeof x=='number'?rp(x):x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const sec=(id,html)=>{const e=document.createElement('section');e.id=id;e.innerHTML=html;$('main').append(e);return e};
+sec('dash','<h2>Dashboard</h2><div id=prog></div>');
+sec('sim',`<h2>Transaction Simulator</h2><p>Mulai dari setoran modal, lalu jalankan cerita agen travel fiktifmu. Catatan: penjualan di sini dianggap sudah memenuhi syarat pengakuan pendapatan. Cicilan berikutnya mengurangi piutang, bukan mencatat penjualan lagi.</p><form id=tf><label>Jenis transaksi<select name=j>${Object.entries(J).map(([k,v])=>`<option value=${k}>${v[0]}</option>`).join('')}</select></label><label>Nilai transaksi (jasa dan sewa: sebelum dipotong pajak)<input name=n type=number min=1 value=500000000></label><label>DP (hanya untuk penjualan)<input name=dp type=number min=0 value=0></label><p><button>Catat transaksi</button> <button type=button id=undo>Batalkan terakhir</button></p></form><p id=msg role=alert></p><div id=jr></div>`);
+sec('book','<h2>Accounting Workbook</h2><div id=wb></div>');
+sec('lab','<h2>Laporan dari transaksimu</h2><div id=fs></div>');
+function draw(){const b=bal();
+$('#jr').innerHTML=tx.map((t,i)=>`<h3>${i+1}. ${J[t.j][0]}</h3>`+jurnal(lines(t))).join('')||'<p>Belum ada transaksi.</p>';
+let led='';for(const a in AK){let run=0;const r=[];tx.forEach((t,i)=>lines(t).forEach(([x,d,k])=>{if(x==a&&(d||k)){run+=d-k;r.push([i+1,d,k,run])}}));if(r.length)led+=`<h4>${AK[a]} ${a}</h4>`+table(['No','Debit','Kredit','Saldo (D+ / K-)'],r)}
+let T=[0,0,0,0,0,0];const ws=Object.keys(AK).filter(a=>b[a]).map(a=>{const d=Math.max(b[a],0),k=Math.max(-b[a],0),l=AK[a]>3,r=[d,k,l?d:0,l?k:0,l?0:d,l?0:k];r.forEach((x,i)=>T[i]+=x);return[a,...r]});
+$('#wb').innerHTML=tx.length?'<h3>Buku besar</h3>'+led+'<h3>Neraca saldo dan worksheet</h3><p>Penyesuaian sudah masuk lewat jurnal. Latihan 10 kolom ada di Financial Statements Lab.</p>'+table(['Akun','NS D','NS K','L/R D','L/R K','Neraca D','Neraca K'],[...ws,['Jumlah',...T]]):'<p>Isi dulu Transaction Simulator.</p>';
+const g=n=>Object.keys(AK).filter(a=>AK[a]==n&&b[a]),sum=n=>g(n).reduce((x,a)=>x+b[a],0),pos=(n,m=1)=>g(n).map(a=>[a,m*b[a]]);
+const pend=-sum(4),beb=sum(5),laba=pend-beb,eq=-b.Modal+laba-b.Prive;
+const cf={Operasi:0,Investasi:0,Pendanaan:0};tx.forEach(t=>{const c=J[t.j][1];if(c)cf[c]+=lines(t).filter(x=>x[0]=='Kas').reduce((n,x)=>n+x[1]-x[2],0)});
+$('#fs').innerHTML='<h3>Laba rugi</h3>'+table(0,[['Pendapatan',pend],...pos(5),['Total beban',beb],['Laba (rugi) bersih',laba]])+'<h3>Perubahan ekuitas</h3>'+table(0,[['Setoran modal',-b.Modal],['Laba (rugi)',laba],['Prive',b.Prive],['Ekuitas akhir',eq]])+'<h3>Posisi keuangan</h3>'+table(0,[...pos(1),['Total aset',sum(1)],...pos(2,-1),['Ekuitas',eq],['Total liabilitas dan ekuitas',eq-sum(2)]])+'<h3>Arus kas</h3>'+table(0,[...Object.entries(cf),['Kas akhir',cf.Operasi+cf.Investasi+cf.Pendanaan]]);
+save('tx',tx)}
+$('#tf').onsubmit=e=>{e.preventDefault();const f=e.target.elements,t={j:f.j.value,n:+f.n.value,dp:f.j.value=='jual'?+f.dp.value:0};
+let err=!(t.n>0)||t.dp<0||t.dp>t.n?'Cek nilai transaksi dan DP.':'';tx.push(t);const b=bal();
+if(!err){const x=Object.keys(AK).find(a=>a!='Akumulasi penyusutan'&&(AK[a]==1&&b[a]<-.5||AK[a]==2&&b[a]>.5));err=x?'Saldo '+x+' tidak cukup. Catat transaksi asalnya dulu.':b.Kendaraan+b['Akumulasi penyusutan']<0?'Penyusutan melebihi nilai kendaraan.':''}
+if(err)tx.pop();$('#msg').textContent=err||'Tercatat.';draw()};
+$('#undo').onclick=()=>{tx.pop();$('#msg').textContent='';draw()};
+const Q=[['DP diterima sebelum layanan diberikan dicatat sebagai',['Uang muka pelanggan','Pendapatan jasa','Piutang usaha'],0],['Saat cicilan diterima, akun yang dikredit',['Pendapatan jasa','Piutang usaha','Kas'],1],['Jurnal penyusutan kendaraan',['Beban pada Kas','Akumulasi pada Beban','Beban penyusutan pada Akumulasi penyusutan'],2],['Deposit in transit dalam rekonsiliasi',['Menambah saldo bank','Mengurangi saldo bank','Menambah saldo buku'],0],['Masa manfaat fiskal mobil (kelompok 2)',['4 tahun','8 tahun','16 tahun'],1],['Laporan yang menghasilkan laba bersih',['Posisi keuangan','Arus kas','Laba rugi'],2]];
+const C=[['PPh 23 jasa vendor dalam negeri',2,'Bukti potong unifikasi'],['PPh final sewa ruko',10,'Bukti potong unifikasi'],['PPN jasa biro perjalanan',1.1,'Faktur pajak']];
+sec('ctx',`<h2>Coretax Lab (latihan, bukan sistem DJP)</h2><p>Ikuti satu dokumen dari transaksi sampai arsip. Tampilan ini hanya meniru alur kerjanya.</p><p class=d><strong>Dalam bahasa sederhana:</strong> kenali pajaknya, buat dokumennya, bayar, laporkan, lalu cocokkan.</p><p>Vendor luar negeri, misalnya hotel di Saudi, bukan objek PPh 23. Periksa PPh 26 dan perjanjian pajaknya. PPN besaran tertentu juga membuat pajak masukan terkait tidak dapat dikreditkan.</p><label>Kasus<select id=cc>${C.map((c,i)=>`<option value=${i}>${c[0]}</option>`).join('')}</select></label><label>Lawan transaksi (fiktif)<input id=cl value="PT Vendor Contoh"></label><label>Nilai (DPP)<input id=cv type=number min=1 value=10000000></label><div id=cs class=d role=status></div><p><button id=cn>Lanjut</button> <button id=cr>Ulang</button></p>`);
+let step=0;const ct=()=>{const c=C[$('#cc').value],n=+$('#cv').value,t=Math.round(n*c[1]/100),nama=$('#cl').value.replace(/[<&]/g,'');
+if(!(n>0)||!nama){$('#cs').textContent='Isi nama dan nilai.';return}
+$('#cs').innerHTML=['<b>1. Data.</b> Kumpulkan invoice, tanggal, nilai, dan NPWP atau NIK '+nama+'.',`<b>2. Identifikasi.</b> ${c[0]}, tarif ${c[1]}%, pajak ${rp(t)}. Pastikan objek dan pihak pemungut atau pemotongnya.`,`<b>3. Dokumen latihan.</b> ${c[2]} untuk ${nama}, DPP ${rp(n)}, pajak ${rp(t)}.`,`<b>4. Bayar.</b> Kode billing contoh LATIHAN-001, setor ${rp(t)}. Untuk PPN nyata, yang disetor adalah jumlah kurang bayar satu masa.`,`<b>5. Lapor.</b> Masukkan ke SPT Masa ${c[1]==1.1?'PPN, paling lambat akhir bulan berikutnya':'PPh Unifikasi, setor tanggal 15 dan lapor tanggal 20 bulan berikutnya'}.`,'<b>6. Arsip dan rekonsiliasi.</b> Cocokkan dokumen, bukti bayar, bukti lapor, dan saldo utang pajak di buku besar.'][step]};
+$('#cn').onclick=()=>{step=Math.min(step+1,5);ct()};$('#cr').onclick=()=>{step=0;ct()};$('#cc').onchange=$('#cr').onclick;ct();
+Q.push(['Hotel di Saudi menagih jasa. Yang perlu diperiksa',['PPh 23','PPh 26 dan perjanjian pajak','PPh final sewa'],1],['Uang muka pelanggan disajikan sebagai',['Liabilitas','Pendapatan','Aset'],0],['PPh 23 atas jasa Rp10.000.000 (ber-NPWP)',['Rp1.000.000','Rp400.000','Rp200.000'],2],['Akun yang ditutup di akhir periode',['Kas','Beban gaji','Utang usaha'],1],['Koreksi fiskal positif',['Mengurangi laba fiskal','Menambah laba fiskal','Tidak berpengaruh'],1],['PPh final sewa ruko',['2%','5%','10%'],2]);
+const as=sec('tes',`<h2>Final Assessment</h2><form id=qf>${Q.map(([q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend>${o.map((x,n)=>`<label><input style="width:auto" type=radio name=q${i} value=${n} required> ${x}</label>`).join('')}</fieldset>`).join('')}<p><button>Nilai jawabanku</button></p></form><div id=hs role=status></div>`);
+const PAGES={Dashboard:['dash'],'Learning Modules':['dasar','aging','ap','ajp','fiskal','anggaran','tutup','jual','beli','susut','bank','kurs','biaya','sistem','excel'],Simulator:['sim'],Workbook:['book'],'Statements Lab':['lab','lapkeu'],'Tax Practice':['pajak','pph21'],'Coretax Lab':['ctx'],Assessment:['tes']},mods=PAGES['Learning Modules'];
+const prog=()=>{const n=mods.filter(i=>done[i]).length;$('#prog').innerHTML=`<p>Modul selesai: <b class=n>${n} dari ${mods.length}</b></p><progress max=${mods.length} value=${n} style="width:100%"></progress><p>Skor tes terbaik: <b class=n>${best??'belum ada'}</b></p><p>Transaksi tercatat: ${tx.length}</p><p>Progres tersimpan hanya di browser perangkat ini.</p>`};
+$('#qf').onsubmit=e=>{e.preventDefault();const wrong=[];Q.forEach(([q,o,a],i)=>{if(+e.target.elements['q'+i].value!==a)wrong.push(`${i+1}. ${o[a]}`)});const sc=Math.round((Q.length-wrong.length)/Q.length*100);best=Math.max(best??0,sc);save('best',best);$('#hs').innerHTML=`<p>Skor: <b class=n>${sc}</b></p>${wrong.length?'<p>Jawaban yang benar:<br>'+wrong.join('<br>')+'</p>':''}`};
+mods.forEach(i=>{const l=document.createElement('label');l.innerHTML=`<input type=checkbox style="width:auto" ${done[i]?'checked':''}> Sudah kupelajari`;l.firstChild.onchange=e=>{done[i]=e.target.checked;save('done',done)};$('#'+i).append(l)});
+const show=name=>{for(const[n,ids]of Object.entries(PAGES))ids.forEach(i=>$('#'+i).hidden=n!=name);prog();scrollTo(0,0)};
+$('nav').innerHTML='';Object.keys(PAGES).forEach(n=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>show(n);$('nav').append(x)});
+draw();show('Dashboard');
+})();
+</script><script>
+(()=>{
+const R={
+pp20:['FAQ DJP tentang PP 20/2026 (PPh Final 0,5%)','https://pajak.go.id/sites/default/files/2026-10/FAQ%20PP%20NOMOR%2020%20TAHUN%202026%20Penyesuaian%20Pengaturan%20di%20Bidang%20Pajak%20Penghasilan.pdf'],
+p23:['JDIH Kemenkeu, PMK 141/2015 (jenis jasa lain PPh 23)','https://jdih.kemenkeu.go.id/dok/141-pmk-03-2015/view'],
+sewa:['DJP, PP 34/2017 (PPh sewa tanah dan bangunan)','https://www.pajak.go.id/en/node/59057'],
+susut:['DJP, pokok PMK 72/2023 (penyusutan)','https://pajak.go.id/id/siaran-pers/pmk-72-tahun-2023-terbit-berikut-pokok-aturannya'],
+ppn:['DJP, PMK 11/2025 (besaran tertentu PPN)','https://www.pajak.go.id/id/siaran-pers/pemerintah-terbitkan-aturan-dpp-nilai-lain-dan-besaran-tertentu-ppn'],
+umrah:['DJP, PPN perjalanan ibadah keagamaan','https://pajak.go.id/en/node/80017'],
+tgl:['Coretaxpedia DJP, batas bayar dan lapor','https://pajak.go.id/coretaxpedia/batas-waktu-pelaporan-pembayaran'],
+ter:['DJP, penghitungan PPh 21 (PMK 168/2023 dan TER)','https://pajak.go.id/id/siaran-pers/perhitungan-pph-21-lebih-mudah-berikut-ketentuannya'],
+psak:['IAI, penomoran PSAK (PSAK 115, 201, 207)','https://web.iaiglobal.or.id/assets/files/file_publikasi/Perubahan_Penomoran_PSAK_ISAK_dalam_SAK_Indonesia.pdf']};
+const M={
+dasar:['Baca bukti transaksi, tentukan dua akun atau lebih yang berubah, tentukan naik atau turun, lalu letakkan di debit atau kredit.','Setor modal Rp500 juta: kas naik (debit), modal naik (kredit).','Menganggap debit selalu berarti uang masuk.',['psak']],
+jual:['Pastikan layanan sudah diberikan atau belum. Kalau belum, uang yang diterima adalah liabilitas. Lalu pastikan perusahaan bertindak sebagai penyedia utama atau hanya perantara.','Agen membayar DP hotel untuk keberangkatan bulan depan: catat uang muka, pindahkan ke pendapatan saat layanan diberikan.','Mencatat penjualan lagi ketika cicilan masuk.',['psak']],
+aging:['Ambil daftar invoice terbuka, hitung umur dari tanggal jatuh tempo, kelompokkan, lalu tindak lanjuti yang paling tua.','Invoice jatuh tempo 1 November yang belum dibayar pada 15 Desember berumur 44 hari.','Menghitung umur dari tanggal invoice padahal ada termin.',[]],
+beli:['Kumpulkan pesanan, invoice, dan bukti layanan. Catat utang, lalu lunasi sesuai jatuh tempo.','Kamar hotel dipesan dan sudah dipakai, tagihan belum dibayar: ada utang usaha.','Mencatat beban dua kali, saat invoice dan saat bayar.',[]],
+ap:['Minta rekening koran vendor, cocokkan per nomor invoice, tandai yang hanya ada di satu pihak.','Selisih Rp5 juta bisa berupa invoice yang belum kita terima.','Menyesuaikan saldo tanpa bukti.',[]],
+susut:['Tentukan harga perolehan, masa manfaat, residu, dan bulan mulai. Pisahkan versi komersial dan fiskal.','Mobil Rp320 juta, 8 tahun, tanpa residu: Rp40 juta setahun.','Memakai masa manfaat pajak untuk laporan komersial tanpa menilainya.',['susut']],
+bank:['Cocokkan mutasi satu per satu. Pisahkan selisih karena waktu dan selisih yang perlu dijurnal.','Biaya admin baru terlihat di rekening koran, jadi buku perlu dijurnal.','Menjurnal deposit in transit atau cek outstanding.',[]],
+kurs:['Catat tagihan dengan kurs tanggal transaksi. Saat bayar, hitung selisih. Saldo yang belum lunas diukur ulang di akhir periode.','SAR 5.000, kurs contoh naik 100: rugi Rp500.000.','Mengubah jumlah riyal, padahal yang berubah rupiahnya.',[]],
+ajp:['Buat daftar akrual, biaya dibayar di muka, uang muka pelanggan, penyusutan, dan kurs. Jurnal satu per satu, lalu cek neraca saldo.','Gaji Desember dibayar Januari: debit beban gaji, kredit utang gaji di Desember.','Lupa memindahkan uang muka yang layanannya sudah selesai.',['psak']],
+pajak:['Tentukan objek, pihak pemotong atau pemungut, DPP, tarif, lalu dokumen dan tenggatnya. Setor PPh masa tanggal 15, lapor tanggal 20. PPN paling lambat akhir bulan berikutnya.','Jasa Rp10 juta objek PPh 23: potong Rp200 ribu, bayar vendor Rp9,8 juta sebelum memperhitungkan PPN.','Memilih tarif sebelum memastikan jenis objeknya.',['p23','sewa','ppn','umrah','tgl','pp20']],
+pph21:['Januari sampai November pakai tarif efektif dari tabel kategori A, B, atau C dikali penghasilan bruto. Masa pajak terakhir dihitung setahun dengan tarif Pasal 17, lalu dikurangi yang sudah dipotong.','Halaman ini menghitung angka setahunnya.','Mengalikan TER dengan gaji neto.',['ter']],
+fiskal:['Mulai dari laba komersial, telusuri tiap akun beban dan penghasilan, beri koreksi beserta dasarnya.','Sanksi pajak Rp2 juta ditambahkan kembali ke laba.','Menganggap semua beban di pembukuan boleh dikurangkan.',[]],
+tutup:['Pakai daftar periksa dengan penanggung jawab dan tenggat, simpan bukti review.','Sebelum laporan dikirim, saldo utang PPh dicocokkan dengan bukti potong.','Mengubah transaksi di periode yang sudah dikunci.',[]]};
+for(const[id,[cara,contoh,salah,ref]]of Object.entries(M)){const h=document.querySelector('#'+id+' h2');if(!h)continue;const x=document.createElement('div');x.innerHTML=`<h3>Cara mengerjakannya</h3><p>${cara}</p><h3>Contoh</h3><p>${contoh}</p><h3>Kesalahan yang sering terjadi</h3><p>${salah}</p>${ref.length?'<p>Baca sumbernya: '+ref.map(k=>`<a href="${R[k][1]}" target=_blank rel=noopener>${R[k][0]}</a>`).join(', ')+'</p>':''}`;h.nextElementSibling.after(x)}
+const s=document.createElement('section');s.id='ref';s.hidden=true;s.innerHTML=`<h2>Referensi</h2><p>Tautan ditemukan lewat pencarian pada 26 Desember 2026. Buka naskah aslinya sebelum dipakai untuk pekerjaan, karena aturan bisa diubah. Penjelasan cara kerja, contoh, serta bagian Excel dan Accurate adalah rangkuman belajar tanpa sumber resmi.</p><ul>${Object.values(R).map(([n,u])=>`<li><a href="${u}" target=_blank rel=noopener>${n}</a></li>`).join('')}</ul>`;document.querySelector('main').append(s);
+const nav=document.querySelector('nav'),b=document.createElement('button');b.textContent='Referensi';nav.append(b);
+nav.addEventListener('click',e=>{if(e.target==b){document.querySelectorAll('main>section').forEach(x=>x.hidden=x!=s);scrollTo(0,0)}else if(e.target.tagName=='BUTTON')s.hidden=true});
+})();
+</script><script src="app.js"></script></body></html>
